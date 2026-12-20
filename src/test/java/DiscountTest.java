@@ -54,11 +54,13 @@ public class DiscountTest {
         driver.findElement(By.name("q")).clear();
         driver.findElement(By.name("q")).sendKeys("50");
         driver.findElement(By.cssSelector("[value=Update]")).click();
-        softAssert.assertEquals("10.00", "500.00");
-        softAssert.assertEquals("7", "3");
-        softAssert.assertEquals("535", "485");
-        //softAssert.assertAll();
-        driver.quit();
+        String discountPercent = driver.findElement(By.xpath("/html/body/center/table/tbody/tr[6]/td/table/tbody/tr[2]/td[5]/p/b")).getText();
+        String discountDollar = driver.findElement(By.xpath("/html/body/center/table/tbody/tr[6]/td/table/tbody/tr[2]/td[6]")).getText();
+        String total = driver.findElement(By.xpath("/html/body/center/table/tbody/tr[6]/td/table/tbody/tr[2]/td[7]")).getText();
+        softAssert.assertEquals(discountPercent, "3");
+        softAssert.assertEquals(discountDollar, "15");
+        softAssert.assertEquals(total, "485");
+        //driver.quit();
         softAssert.assertAll();
     }
 
@@ -79,10 +81,12 @@ public class DiscountTest {
         driver.findElement(By.name("q")).clear();
         driver.findElement(By.name("q")).sendKeys("505");
         driver.findElement(By.cssSelector("[value=Update]")).click();
-        softAssert.assertEquals("10.00", "5050.00");
-        softAssert.assertEquals("7", "5");
-        softAssert.assertEquals("5403,50", "4797,5");
-        //softAssert.assertAll();
+        String discountPercent = driver.findElement(By.xpath("/html/body/center/table/tbody/tr[6]/td/table/tbody/tr[2]/td[5]/p/b")).getText();
+        String discountDollar = driver.findElement(By.xpath("/html/body/center/table/tbody/tr[6]/td/table/tbody/tr[2]/td[6]")).getText();
+        String total = driver.findElement(By.xpath("/html/body/center/table/tbody/tr[6]/td/table/tbody/tr[2]/td[7]")).getText();
+        softAssert.assertEquals(discountPercent, "5");
+        softAssert.assertEquals(discountDollar, "252.5");
+        softAssert.assertEquals(total, "4795,5");
         driver.quit();
         softAssert.assertAll();
     }
